@@ -1,43 +1,37 @@
 Laravel'in "kendi" icat ettiği gizli bir mimarisi yok; Laravel, dünyadaki en popüler ve en düzgün MVC uygulayan framework'lerden biridir.
 
-Sadece işleri kolaylaştıran "Route" (Rota) dediğimiz bir karşılama elemanı var. Mantığı şu şekilde kafanda oturtabilirsin:
+Sadece işlerimi kolaylaştıran "Route" (Rota) dediğim bir karşılama elemanı var. Mantığı şu şekilde kafanda oturtabilirsin:
 
-Bizim Projede (GelnakDB) Bu Parçalar Nerede?
-Şu an senin projende bu parçalar tam olarak şurada duruyor, biz de buraları kullanacağız:
+### Projemde Bu Parçalar Nerede?
 
-1. MODEL (Veritabanı ve Mantık)
+Şu an projede bu parçalar tam olarak şurada duruyor, ben de buraları kullanacağım:
 
-Görevi: Veritabanı (SQL Server) ile konuşur. "Bana şu müşteriyi getir", "Yeni siparişi kaydet" der.
+**1. MODEL (Veritabanı ve Mantık)**
 
-Dosya Yeri: 📂 app/Models
+* **Görevi:** Veritabanı (SQL Server) ile konuşurum. "Bana şu müşteriyi getir", "Yeni siparişi kaydet" derim.
+* **Dosya Yeri:** `📂 app/Models`
+* **Örnek:** Buraya `User.php`, `Order.php` gibi dosyalarımı koyacağım.
 
-Örnek: User.php, Order.php gibi dosyalarımız olacak.
+**2. VIEW (Görüntü / Vitrin)**
 
-2. VIEW (Görüntü / Vitrin)
+* **Görevi:** Kullanıcının ekranda gördüğü HTML sayfasıdır.
+* **Dosya Yeri:** `📂 resources/views`
+* **Durum:** Az önce değiştirdiğim `welcome.blade.php` dosyası işte tam olarak benim View katmanımdı. ✅
 
-Görevi: Kullanıcının ekranda gördüğü HTML sayfasıdır.
+**3. CONTROLLER (Beyin / Garson)**
 
-Dosya Yeri: 📂 resources/views
+* **Görevi:** Trafik polisimdir. Kullanıcıdan gelen isteği alırım, Model'e "bana veri ver" derim, o veriyi alıp View'a "bunu ekrana bas" diye gönderirim.
+* **Dosya Yeri:** `📂 app/Http/Controllers`
+* **Planım:** Giriş yap butonuna basılınca çalışacak kodları buraya yazacağım.
 
-Senin Durumun: Az önce değiştirdiğin welcome.blade.php dosyası işte tam olarak View katmanıydı. ✅
+---
 
-3. CONTROLLER (Beyin / Garson)
+### Bir Restoran Örneğiyle Özetleyeyim 🍽️
 
-Görevi: Trafik polisidir. Kullanıcıdan gelen isteği alır, Model'e "bana veri ver" der, o veriyi alır View'a "bunu ekrana bas" diye gönderir.
+Laravel'de süreci şöyle işletirim:
 
-Dosya Yeri: 📂 app/Http/Controllers
-
-Planımız: Giriş yap butonuna basınca çalışacak kodları buraya yazacağız.
-
-Bir Restoran Örneğiyle Özetleyelim 🍽️
-Laravel'de süreç şöyle işler:
-
-Müşteri (Kullanıcı): Restorana girer ve "Menüyü görmek istiyorum" der (Tarayıcıya adresi yazar).
-
-Karşılayıcı (Route): "Hoşgeldiniz, sizinle Garson Ahmet (HomeController) ilgilenecek" der.
-
-Garson (Controller): Siparişi alır, Mutfağa (Model) gidip "Bana günün menüsünü (Verileri) ver" der.
-
-Mutfak (Model): Buzdolabından (SQL Server) malzemeleri çıkarır, hazırlar ve garsona verir.
-
-Sunum (View): Garson yemeği alır, şık bir tabağa (HTML/CSS) koyar ve müşterinin önüne koyar.
+1. **Müşteri (Kullanıcı):** Restorana girer ve "Menüyü görmek istiyorum" der (Tarayıcıya adresi yazar).
+2. **Karşılayıcı (Route):** "Hoş geldiniz, sizinle Garson Ahmet (HomeController) ilgilenecek" derim.
+3. **Garson (Controller):** Siparişi alırım, Mutfağa (Model) gidip "Bana günün menüsünü (Verileri) ver" derim.
+4. **Mutfak (Model):** Buzdolabından (SQL Server) malzemeleri çıkarır, hazırlar ve garsona veririm.
+5. **Sunum (View):** Yemeği alırım, şık bir tabağa (HTML/CSS) koyar ve müşterinin önüne koyarım.
